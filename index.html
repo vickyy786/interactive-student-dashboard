@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive Student Dashboard — register for courses, explore FAQs, and manage your student profile with a beautiful, responsive interface." />
+  <title>Interactive Student Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>StudentHub</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#features" class="nav-link" data-section="features">Features</a></li>
+        <li><a href="#register" class="nav-link" data-section="register">Register</a></li>
+        <li><a href="#faq" class="nav-link" data-section="faq">FAQ</a></li>
+      </ul>
+
+      <!-- Theme Switcher -->
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <i class="fa-solid fa-sun" id="theme-icon-sun"></i>
+        <i class="fa-solid fa-moon" id="theme-icon-moon"></i>
+        <span class="toggle-slider"></span>
+      </button>
+
+      <!-- Hamburger Menu (Mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Welcome to StudentHub</span>
+      <h1>Your Interactive<br /><span class="gradient-text">Student Dashboard</span></h1>
+      <p class="hero-subtitle">
+        Register for courses, manage your profile, and explore everything you need —
+        all in one beautifully crafted dashboard.
+      </p>
+      <div class="hero-actions">
+        <a href="#register" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-user-plus"></i> Get Started
+        </a>
+        <button class="btn btn-outline btn-lg" id="open-modal-btn">
+          <i class="fa-solid fa-play"></i> Watch Demo
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="2500">0</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="120">0</span>
+          <span class="stat-label">Courses</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="98">0</span>
+          <span class="stat-label">% Satisfaction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FEATURES SECTION (Dropdown Demo)
+  ════════════════════════════════════════════════ -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Explore</span>
+        <h2>Dashboard Features</h2>
+        <p>Discover what makes StudentHub the best platform for managing your academic journey.</p>
+      </div>
+
+      <!-- Custom Dropdown -->
+      <div class="dropdown-wrapper">
+        <label class="dropdown-label" for="feature-dropdown">Select a feature to learn more:</label>
+        <div class="custom-dropdown" id="feature-dropdown">
+          <button class="dropdown-trigger" id="dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="dropdown-value" id="dropdown-value">Choose a feature…</span>
+            <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+          </button>
+          <ul class="dropdown-menu" id="dropdown-menu" role="listbox">
+            <li class="dropdown-item" data-value="course-catalog" role="option">
+              <i class="fa-solid fa-book"></i> Course Catalog
+            </li>
+            <li class="dropdown-item" data-value="grade-tracker" role="option">
+              <i class="fa-solid fa-chart-line"></i> Grade Tracker
+            </li>
+            <li class="dropdown-item" data-value="schedule-planner" role="option">
+              <i class="fa-solid fa-calendar-days"></i> Schedule Planner
+            </li>
+            <li class="dropdown-item" data-value="student-community" role="option">
+              <i class="fa-solid fa-users"></i> Student Community
+            </li>
+            <li class="dropdown-item" data-value="resource-library" role="option">
+              <i class="fa-solid fa-folder-open"></i> Resource Library
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature detail card (populated by dropdown) -->
+      <div class="feature-detail-card" id="feature-detail-card">
+        <div class="feature-detail-placeholder">
+          <i class="fa-solid fa-hand-pointer"></i>
+          <p>Select a feature from the dropdown above to see details.</p>
+        </div>
+      </div>
+
+      <!-- Feature grid -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Secure Platform</h3>
+          <p>Your data is encrypted and protected with industry-leading security protocols.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Lightning Fast</h3>
+          <p>Optimized performance ensures a smooth experience across all your devices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
+          <h3>Beautiful Design</h3>
+          <p>Modern UI with dark mode support and a sleek, intuitive interface.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h3>Fully Responsive</h3>
+          <p>Works flawlessly on desktops, tablets, and mobile devices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       REGISTRATION FORM SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="section register-section" id="register">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Enroll Now</span>
+        <h2>Student Registration</h2>
+        <p>Fill out the form below to register for your desired course.</p>
+      </div>
+
+      <div class="form-wrapper">
+        <form class="register-form" id="register-form" novalidate>
+          <!-- Full Name -->
+          <div class="form-group" id="group-fullname">
+            <label for="fullname"><i class="fa-solid fa-user"></i> Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Jane Doe" autocomplete="name" />
+            <span class="error-message" id="error-fullname"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group" id="group-email">
+            <label for="email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g. jane@university.edu" autocomplete="email" />
+            <span class="error-message" id="error-email"></span>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group" id="group-phone">
+            <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. +1 (555) 123-4567" autocomplete="tel" />
+            <span class="error-message" id="error-phone"></span>
+          </div>
+
+          <!-- Course (native select styled) -->
+          <div class="form-group" id="group-course">
+            <label for="course"><i class="fa-solid fa-book-open"></i> Course</label>
+            <select id="course" name="course">
+              <option value="" disabled selected>Select a course</option>
+              <option value="cs101">CS 101 – Intro to Computer Science</option>
+              <option value="math201">MATH 201 – Linear Algebra</option>
+              <option value="eng150">ENG 150 – Academic Writing</option>
+              <option value="phys110">PHYS 110 – Mechanics</option>
+              <option value="art100">ART 100 – Digital Design</option>
+            </select>
+            <span class="error-message" id="error-course"></span>
+          </div>
+
+          <!-- Bio / Character Counter -->
+          <div class="form-group" id="group-bio">
+            <label for="bio"><i class="fa-solid fa-comment-dots"></i> Short Bio</label>
+            <textarea id="bio" name="bio" placeholder="Tell us a bit about yourself…" maxlength="250" rows="4"></textarea>
+            <div class="char-counter">
+              <span id="char-count">0</span> / 250 characters
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i> Register Now
+          </button>
+        </form>
+
+        <!-- Success Message -->
+        <div class="success-message" id="success-message">
+          <div class="success-content">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Registration Successful!</h3>
+            <p>Welcome aboard! Your registration has been saved.</p>
+            <button class="btn btn-outline" id="register-another-btn">Register Another Student</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registered Students Table -->
+      <div class="students-table-wrapper" id="students-table-wrapper">
+        <h3><i class="fa-solid fa-list"></i> Registered Students</h3>
+        <div class="table-responsive">
+          <table class="students-table" id="students-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Course</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+          </table>
+        </div>
+        <p class="no-students" id="no-students">No students registered yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FAQ ACCORDION
+  ════════════════════════════════════════════════ -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Help Center</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about StudentHub.</p>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>How do I register for a course?</span>
+            <i class="fa-solid fa-plus accordion-icon"></i>
+          </button>
+          <div class="accordion-content">
+            <p>Navigate to the Registration section above, fill in your details, select your desired course from the dropdown, and click "Register Now." Your information will be saved locally so you can view it anytime.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Is my data stored securely?</span>
+            <i class="fa-solid fa-plus accordion-icon"></i>
+          </button>
+          <div class="accordion-content">
+            <p>Yes! All your data is stored in your browser's Local Storage, meaning it never leaves your device. No external servers or databases are involved — your information stays private and secure.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Can I switch between light and dark mode?</span>
+            <i class="fa-solid fa-plus accordion-icon"></i>
+          </button>
+          <div class="accordion-content">
+            <p>Absolutely! Use the theme toggle button in the navigation bar to switch between light and dark modes. Your preference is saved automatically and will persist across sessions.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Is StudentHub free to use?</span>
+            <i class="fa-solid fa-plus accordion-icon"></i>
+          </button>
+          <div class="accordion-content">
+            <p>Yes — StudentHub is 100% free and open-source. It uses no paid APIs, premium templates, or SaaS subscriptions. Everything runs on HTML, CSS, and vanilla JavaScript.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Does it work on mobile devices?</span>
+            <i class="fa-solid fa-plus accordion-icon"></i>
+          </button>
+          <div class="accordion-content">
+            <p>StudentHub is fully responsive and works beautifully on desktops, tablets, and smartphones. The navigation adapts with a hamburger menu on smaller screens for a seamless experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL POPUP
+  ════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body">
+        <div class="modal-icon"><i class="fa-solid fa-play-circle"></i></div>
+        <h2 id="modal-title">Welcome to StudentHub!</h2>
+        <p>StudentHub is a fully interactive, client-side student dashboard built with pure HTML, CSS, and JavaScript. No frameworks, no paid tools — just clean, modern code.</p>
+        <ul class="modal-features">
+          <li><i class="fa-solid fa-check"></i> Dynamic form validation</li>
+          <li><i class="fa-solid fa-check"></i> Local Storage persistence</li>
+          <li><i class="fa-solid fa-check"></i> Light &amp; Dark mode</li>
+          <li><i class="fa-solid fa-check"></i> Fully responsive</li>
+          <li><i class="fa-solid fa-check"></i> Accessible &amp; semantic HTML</li>
+        </ul>
+        <button class="btn btn-primary" id="modal-cta">
+          <i class="fa-solid fa-rocket"></i> Let's Go!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>StudentHub</span>
+      </div>
+      <p>&copy; 2026 StudentHub. Built with <i class="fa-solid fa-heart"></i> using HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       TOAST NOTIFICATION
+  ════════════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
